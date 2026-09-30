@@ -260,7 +260,19 @@ As senhas do seed estão em texto puro e **não funcionam com bcrypt**. Antes de
 }
 ```
 
-Substitua `"cargo"` por `"defesa_civil"` para criar um usuário da Defesa Civil.
+Substitua `"cargo"` por `"defesa_civil"` ou `"acs"` para criar um usuário da Defesa Civil.
+---
+
+### 🔑 Contas de demonstração
+
+Para acessar a aplicação sem precisar criar uma conta:
+
+| Perfil | E-mail | Senha |
+|--------|--------|-------|
+| ACS | vini@acs.com | Teste123 |
+| Defesa Civil | defesa@teste.com | Teste123 |
+
+> ⚠️ Este é um projeto de portfólio. Em uma aplicação real, credenciais nunca devem ser expostas no README, esse acesso rápido existe aqui só para facilitar a avaliação do projeto por recrutadores.
 
 ---
 
