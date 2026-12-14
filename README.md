@@ -77,7 +77,7 @@ Desenvolvido com arquitetura **MVC**, garantindo separação clara entre persist
 - **Runtime:** Node.js com ES Modules (`import/export`)
 - **Framework:** Express 5
 - **Banco de Dados:** PostgreSQL com `pg-pool` (Neon em produção)
-- **Autenticação:** JWT com expiração de 8 horas + bcryptjs
+- **Autenticação:** JWT com expiração de 8 horas + bcrypt
 - **Ambiente:** dotenv + cors
 - **Git/Github:** Versionamento e Deploy
 
