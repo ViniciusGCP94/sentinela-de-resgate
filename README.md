@@ -79,6 +79,7 @@ Desenvolvido com arquitetura **MVC**, garantindo separação clara entre persist
 - **Banco de Dados:** PostgreSQL com `pg-pool` (Neon em produção)
 - **Autenticação:** JWT com expiração de 8 horas + bcryptjs
 - **Ambiente:** dotenv + cors
+- **Git/Github:** Versionamento e Deploy
 
 ### Por que JWT com 8 horas?
 8 horas corresponde a um turno de trabalho em campo. Se um tablet da Defesa Civil for perdido durante uma operação, o token expira sozinho sem necessidade de revogação manual.
