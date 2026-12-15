@@ -1,6 +1,6 @@
 # 🛡️ Sentinela de Resgate
 
-Sistema de gestão de pessoas vulneráveis em situações de enchente, desenvolvido como resposta direta aos problemas documentados nas enchentes do Rio Grande do Sul em 2024.
+Sistema de gestão de pessoas vulneráveis em situações de enchente, construído com API REST em Node.js e interface em React, como resposta direta aos problemas documentados nas enchentes do Rio Grande do Sul em 2024.
 
 A plataforma conecta **Agentes Comunitários de Saúde (ACS)**, que cadastram pessoas em campo antes e durante a crise, com a **Defesa Civil**, que monitora, coordena resgates e distribui recursos com base em dados reais.
 
@@ -10,13 +10,13 @@ A plataforma conecta **Agentes Comunitários de Saúde (ACS)**, que cadastram pe
 
 - 🔗 **Frontend:** https://sentinela-de-resgate.vercel.app  
 - 🔗 **API:** https://sentinela-de-resgate-api.onrender.com 
-- 🔗 **Documentação:** https://documenter.getpostman.com/view/53429133/2sBXqNkHiY
+- 🔗 **Documentação completa da API REST no Postman:** https://documenter.getpostman.com/view/53429133/2sBXqNkHiY
 
 
 | Camada | Serviço |
 |--------|---------|
 | Frontend | Vercel |
-| API | Render |
+| API REST | Render |
 | Banco de dados | Neon (PostgreSQL) |
 
 > ⏱️ A API roda no plano gratuito do Render e dorme após alguns minutos sem uso. O primeiro acesso pode levar cerca de 1 minuto para responder.
@@ -71,7 +71,7 @@ Modelagem pensada para priorizar a vida e a transparência em situações de eme
 
 ## ⚙️ Backend
 
-Desenvolvido com arquitetura **MVC**, garantindo separação clara entre persistência, regras de negócio e exposição de dados.
+API REST desenvolvida com arquitetura **MVC**, garantindo separação clara entre persistência, regras de negócio e exposição de dados.
 
 ### Stack
 - **Runtime:** Node.js com ES Modules (`import/export`)
@@ -80,6 +80,7 @@ Desenvolvido com arquitetura **MVC**, garantindo separação clara entre persist
 - **Autenticação:** JWT com expiração de 8 horas + bcrypt
 - **Ambiente:** dotenv + cors
 - **Git/Github:** Versionamento e Deploy
+- **API:** REST (RESTful), com recursos organizados por rota, verbos HTTP e respostas em JSON
 
 ### Por que JWT com 8 horas?
 8 horas corresponde a um turno de trabalho em campo. Se um tablet da Defesa Civil for perdido durante uma operação, o token expira sozinho sem necessidade de revogação manual.
@@ -108,7 +109,8 @@ backend/src/
 └── app.js        # Configuração global do Express
 ```
 
-### Endpoints da API
+### Endpoints da API REST
+Os recursos são pessoas, medicamentos, materiais e usuários, manipulados pelos verbos GET, POST, PATCH e DELETE, com autenticação stateless via JWT.
 
 | Método | Rota | Descrição | Acesso |
 |--------|------|-----------|--------|
@@ -139,7 +141,7 @@ Interface desenvolvida com identidade visual do **Governo do Rio Grande do Sul**
 - **Framework:** React 18 + Vite
 - **Estilização:** SCSS com CSS Modules e design system próprio
 - **Roteamento:** React Router DOM v6
-- **HTTP:** Axios com interceptor de token JWT
+- **HTTP:** Axios para consumo da API REST, com interceptor de token JWT
 - **Estado global:** Context API nativa (sem Redux ou Zustand)
 
 ### Por que SCSS e não Tailwind?
@@ -281,7 +283,7 @@ Para acessar a aplicação sem precisar criar uma conta:
 
 ```
 sentinela-de-resgate/
-├── backend/          # API Node.js + Express
+├── backend/          # API REST Node.js + Express
 ├── frontend/         # Interface React
 ├── database/
 │   ├── schema.sql    # Estrutura das tabelas
@@ -310,4 +312,4 @@ Desenvolvido por **Vinícius Pereira** como projeto de portfólio fullstack.
 Inspirado diretamente pelas enchentes do RS de 2024 e pelos problemas reais documentados durante a crise — onde a falta de dados centralizados custou tempo, recursos e vidas.
 
 [![GitHub](https://img.shields.io/badge/GitHub-ViniciusGCP94-blue?logo=github)](https://github.com/ViniciusGCP94/sentinela-de-resgate)
-[![API](https://img.shields.io/badge/API-Render-46E3B7?logo=render&logoColor=white)](https://sentinela-de-resgate-api.onrender.com)
+[![API REST](https://img.shields.io/badge/API-Render-46E3B7?logo=render&logoColor=white)](https://sentinela-de-resgate-api.onrender.com)
